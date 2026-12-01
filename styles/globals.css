@@ -252,6 +252,41 @@
     background-size: 220% 100%;
   }
 
+  /* About: one two-column grid for the whole page, so the portrait, its
+     chapters and the contact block share the same left and right edges. */
+  .about-grid {
+    @apply grid gap-10 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] md:gap-12 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-20;
+  }
+
+  /* About: the 360° portrait (components/OrbitPortrait). Horizontal drags
+     turn it; vertical swipes still scroll the page on touch screens. */
+  .orbit-stage {
+    touch-action: pan-y;
+  }
+  /* Chapters share one cell so the panel keeps its height as sides change.
+     Only with JS: without it, all four simply read in order. */
+  .js .orbit-chapters {
+    display: grid;
+  }
+  .js .orbit-chapter {
+    grid-area: 1 / 1;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+  }
+  .js .orbit-chapter[data-active="false"] {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    visibility: hidden;
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out,
+      visibility 0s 0.2s;
+  }
+  .orbit-chapter + .orbit-chapter {
+    margin-top: 3rem;
+  }
+  .js .orbit-chapter + .orbit-chapter {
+    margin-top: 0;
+  }
+
   .btn {
     @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ease-out;
   }
