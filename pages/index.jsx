@@ -14,6 +14,10 @@ import { deriveExcerpt } from "@/lib/markdown";
 import { prisma, revalidateFor, safeQuery, serialize } from "@/lib/prisma";
 import { SITE, readingTime } from "@/lib/site";
 
+// Two rows of three on desktop (three rows of two on tablets).
+const HOME_PROJECTS = 6;
+const HOME_POSTS = 6;
+
 const PROJECT_FIELDS = {
   id: true,
   title: true,
@@ -107,19 +111,19 @@ export async function getStaticProps() {
     prisma.project.findMany({
       where: { published: true, featured: true },
       orderBy: [{ order: "asc" }, { createdAt: "desc" }],
-      take: 3,
+      take: HOME_PROJECTS,
       select: PROJECT_FIELDS,
     }),
     prisma.project.findMany({
       where: { published: true },
       orderBy: [{ order: "asc" }, { createdAt: "desc" }],
-      take: 3,
+      take: HOME_PROJECTS * 2,
       select: PROJECT_FIELDS,
     }),
     prisma.post.findMany({
       where: { published: true },
       orderBy: { publishedAt: "desc" },
-      take: 3,
+      take: HOME_POSTS,
       select: {
         slug: true,
         title: true,
@@ -137,8 +141,13 @@ export async function getStaticProps() {
 
   const [featured, fallback, postRows] = data;
 
-  // Nothing flagged as featured yet? Show the top of the manual ordering.
-  const featuredProjects = featured.length > 0 ? featured : fallback;
+  // Featured projects first; if fewer than two full rows are flagged, top up
+  // from the manual ordering so the grid never ends on a half-empty row.
+  const featuredIds = new Set(featured.map((project) => project.id));
+  const featuredProjects = [
+    ...featured,
+    ...fallback.filter((project) => !featuredIds.has(project.id)),
+  ].slice(0, HOME_PROJECTS);
 
   const latestPosts = postRows.map(({ content, ...post }) => ({
     ...post,

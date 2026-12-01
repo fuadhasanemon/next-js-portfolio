@@ -28,6 +28,19 @@ const DISCIPLINES = [
   },
 ];
 
+/**
+ * Spotlight: the pointer position inside the card, as CSS variables the
+ * glow layer reads. Written straight to the element, so moving the mouse
+ * never re-renders React. Mouse and pen only; touch has no hover to follow.
+ */
+const trackSpotlight = (event) => {
+  if (event.pointerType === "touch") return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+  card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+};
+
 const Experience = ({ years, months }) => (
   <section className="shell py-24 sm:py-32">
     <SectionHeading
@@ -47,8 +60,21 @@ const Experience = ({ years, months }) => (
           key={item.title}
           delay={i * 120}
           y={26}
-          className="group relative flex flex-col gap-5 bg-bg p-7 transition-colors duration-500 hover:bg-surface sm:p-9"
+          onPointerMove={trackSpotlight}
+          className="group relative isolate flex flex-col gap-5 bg-bg p-7 transition-colors duration-500 hover:bg-surface sm:p-9"
         >
+          {/* Spotlight in the card's own colour, centred on the pointer. It
+              sits under the content (-z-10 inside the card's own stacking
+              context) and stays at 12% of the colour so the text keeps WCAG
+              contrast on top of it. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            style={{
+              background: `radial-gradient(26rem circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, ${item.accent} 12%, transparent), transparent 65%)`,
+            }}
+          />
+
           <span
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-px scale-x-0 transition-transform duration-700 ease-out group-hover:scale-x-100"
@@ -56,7 +82,9 @@ const Experience = ({ years, months }) => (
           />
 
           <div className="flex items-baseline justify-between">
-            <span className="font-space text-eyebrow text-faint">
+            {/* muted, not faint: the tinted spotlight would take faint
+                below WCAG's 4.5:1 for small text. */}
+            <span className="font-space text-eyebrow text-muted">
               {item.index}
             </span>
             <span
@@ -74,7 +102,7 @@ const Experience = ({ years, months }) => (
             {item.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border px-2.5 py-1 text-[0.7rem] text-faint"
+                className="rounded-full border px-2.5 py-1 text-[0.7rem] text-muted"
                 style={{ borderColor: "rgb(var(--line) / 0.14)" }}
               >
                 {tag}
