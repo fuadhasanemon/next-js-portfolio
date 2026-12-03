@@ -3,7 +3,7 @@ import Link from "next/link";
 import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
-import PostCard from "@/components/PostCard";
+import BlogIndex from "@/components/BlogIndex";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -83,12 +83,18 @@ export default function Home({ featuredProjects, latestPosts }) {
               title="Things I'm building and learning"
               lead="Notes on AI agents, automation and modern web engineering."
             />
-            <div className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {latestPosts.map((post, i) => (
-                <PostCard key={post.slug} post={post} delay={(i % 3) * 110} />
-              ))}
-            </div>
-            <Reveal className="mt-14 text-center">
+            <Reveal className="mt-16">
+              <BlogIndex
+                posts={latestPosts}
+                footer={
+                  <Link href="/blog" className="btn-ghost">
+                    Read the blog
+                  </Link>
+                }
+              />
+            </Reveal>
+            {/* On lg the same link sits under the cover preview instead. */}
+            <Reveal className="mt-14 text-center lg:hidden">
               <Link href="/blog" className="btn-ghost">
                 Read the blog
               </Link>
