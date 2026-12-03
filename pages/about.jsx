@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import OrbitPortrait from "@/components/OrbitPortrait";
 import Reveal from "@/components/Reveal";
 import Seo from "@/components/Seo";
 import SectionHeading from "@/components/SectionHeading";
 import { useRevealGroup } from "@/hooks/useReveal";
 import { personSchema } from "@/lib/jsonld";
 
+import Portrait from "@/public/about/fuad-portrait.webp";
 import Flash from "@/public/Flash.svg";
 import Rocket from "@/public/Rocket.svg";
 import Sparkles from "@/public/Sparkles.svg";
@@ -38,11 +38,9 @@ const Marker = ({ src }) => (
   </span>
 );
 
-// One chapter per side of the 360° portrait, in orbit order. `label` names
-// the side you're looking at; it doubles as the dial button.
-const SIDES = [
+// The story beside the portrait, read top to bottom.
+const CHAPTERS = [
   {
-    label: "Facing you",
     title: "Who I am",
     body: (
       <p>
@@ -53,7 +51,6 @@ const SIDES = [
     ),
   },
   {
-    label: "Right side",
     title: "How I work",
     body: (
       <p>
@@ -65,7 +62,6 @@ const SIDES = [
     ),
   },
   {
-    label: "From behind",
     title: "Behind the work",
     body: (
       <p>
@@ -78,7 +74,6 @@ const SIDES = [
     ),
   },
   {
-    label: "Left side",
     title: "Off the clock",
     body: (
       <>
@@ -120,9 +115,47 @@ export default function About() {
           lead="Not a widely recognised figure — but not hard to find either."
         />
 
-        {/* The 360° portrait: turn it, and each side tells part of the story. */}
-        <Reveal delay={80} className="mt-16 sm:mt-20">
-          <OrbitPortrait alt="Fuad Hasan Emon" sides={SIDES} />
+        {/* Portrait beside the story. On wider screens the portrait stays in
+            view while the chapters scroll past it. */}
+        <Reveal delay={80} className="about-grid mt-16 items-start sm:mt-20">
+          <div className="w-full max-w-[25rem] md:sticky md:top-28">
+            <div className="relative">
+              {/* Theme glow behind the frame. */}
+              <span
+                aria-hidden="true"
+                className="absolute -inset-3 rounded-[2.5rem] opacity-30 blur-3xl sm:-inset-6"
+                style={{
+                  background:
+                    "conic-gradient(from 180deg, rgb(var(--glow-b)), rgb(var(--glow-a)), rgb(var(--glow-c)), rgb(var(--glow-b)))",
+                }}
+              />
+              <Image
+                src={Portrait}
+                alt="Fuad Hasan Emon in a navy suit at his office desk, with six small cartoon versions of himself around him and books labelled Technology, Innovation and Success."
+                placeholder="blur"
+                priority
+                sizes="(min-width: 1024px) 25rem, (min-width: 768px) 19rem, 100vw"
+                className="relative aspect-square w-full rounded-[1.75rem] border object-cover"
+                style={{ borderColor: "rgb(var(--line) / 0.14)" }}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-12 sm:space-y-14">
+            {CHAPTERS.map((item, i) => (
+              <section key={item.title} aria-labelledby={`about-chapter-${i}`}>
+                <h2
+                  id={`about-chapter-${i}`}
+                  className="text-fluid-h2 font-semibold text-ink"
+                >
+                  {item.title}
+                </h2>
+                <div className="mt-5 max-w-prose space-y-4 text-fluid-base text-muted">
+                  {item.body}
+                </div>
+              </section>
+            ))}
+          </div>
         </Reveal>
 
         {/* Same grid as the portrait above: the intro sits under the
