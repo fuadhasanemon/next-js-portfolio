@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /*
- * A 360° portrait the visitor turns. The source is an 8s camera orbit,
+ * A 360° portrait the visitor turns. The source is a 10s camera orbit,
  * exported as 72 stills, one per 5° (public/about/orbit/00-71.webp). Frames
  * were picked by angle, not time, because the turn speed in the clip varies;
  * a short cross-dissolve in the clip is skipped. Between two stills the next
@@ -337,8 +337,8 @@ const OrbitPortrait = ({ sides, alt }) => {
               ref={imgRef}
               src={frameSrc(0)}
               alt={alt}
-              width={576}
-              height={720}
+              width={360}
+              height={450}
               draggable={false}
               fetchpriority="high"
               className="pointer-events-none h-full w-full object-cover"
@@ -349,8 +349,8 @@ const OrbitPortrait = ({ sides, alt }) => {
               src={frameSrc(1)}
               alt=""
               aria-hidden="true"
-              width={576}
-              height={720}
+              width={360}
+              height={450}
               draggable={false}
               className="pointer-events-none absolute inset-0 h-full w-full object-cover"
               style={{ opacity: 0 }}
