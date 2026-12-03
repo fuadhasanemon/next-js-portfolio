@@ -3,7 +3,7 @@ import Link from "next/link";
 import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
-import BlogIndex from "@/components/BlogIndex";
+import BlogShowcase from "@/components/BlogShowcase";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -16,7 +16,8 @@ import { SITE, readingTime } from "@/lib/site";
 
 // Two rows of three on desktop (three rows of two on tablets).
 const HOME_PROJECTS = 6;
-const HOME_POSTS = 6;
+// One feature plus a row of three.
+const HOME_POSTS = 4;
 
 const PROJECT_FIELDS = {
   id: true,
@@ -78,27 +79,7 @@ export default function Home({ featuredProjects, latestPosts }) {
 
         {latestPosts.length > 0 && (
           <section className="shell py-24 sm:py-28">
-            <SectionHeading
-              eyebrow="Writing"
-              title="Things I'm building and learning"
-              lead="Notes on AI agents, automation and modern web engineering."
-            />
-            <Reveal className="mt-16">
-              <BlogIndex
-                posts={latestPosts}
-                footer={
-                  <Link href="/blog" className="btn-ghost">
-                    Read the blog
-                  </Link>
-                }
-              />
-            </Reveal>
-            {/* On lg the same link sits under the cover preview instead. */}
-            <Reveal className="mt-14 text-center lg:hidden">
-              <Link href="/blog" className="btn-ghost">
-                Read the blog
-              </Link>
-            </Reveal>
+            <BlogShowcase posts={latestPosts} />
           </section>
         )}
 

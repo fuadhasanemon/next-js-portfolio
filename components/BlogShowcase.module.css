@@ -1,0 +1,211 @@
+/* Homepage writing section: feature + cards with framed, hover-only covers. */
+
+.tag {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  background: rgb(var(--line) / 0.08);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgb(var(--muted));
+}
+
+.heading {
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.link {
+  display: block;
+  border-radius: 20px;
+}
+.link:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 4px;
+}
+
+/* Feature: cover and text side by side from lg, stacked below. */
+.featured {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid rgb(var(--line) / 0.12);
+  background: rgb(var(--surface));
+}
+.featured .media {
+  aspect-ratio: 16 / 10;
+}
+@media (min-width: 1024px) {
+  .featured {
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+  }
+  .featured .media {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+}
+@media (min-width: 640px) {
+  .body {
+    padding: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .body {
+    padding: 3.75rem;
+  }
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  background: rgb(var(--ink));
+  color: rgb(var(--bg));
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.featuredTitle {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.card .media {
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  border: 1px solid rgb(var(--line) / 0.12);
+}
+
+.pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+/* Cover: image, a shade, a "+" and four corner brackets. */
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgb(var(--line) / 0.06);
+}
+.img {
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(0 0 0 / 0.25);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.plus {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.corner {
+  position: absolute;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border: 0 solid #fff;
+  /* Keeps the brackets readable on pale covers. */
+  filter: drop-shadow(0 0 1.5px rgb(0 0 0 / 0.45));
+}
+.tl {
+  top: 15px;
+  left: 15px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.tr {
+  top: 15px;
+  right: 15px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+.bl {
+  bottom: 15px;
+  left: 15px;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.br {
+  bottom: 15px;
+  right: 15px;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.link:hover .img,
+.link:focus-visible .img {
+  transform: scale(1.08);
+}
+.link:hover .shade,
+.link:focus-visible .shade {
+  opacity: 1;
+}
+.link:hover .plus,
+.link:focus-visible .plus {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img,
+  .plus {
+    transition: none;
+  }
+  .link:hover .img,
+  .link:focus-visible .img {
+    transform: none;
+  }
+  .link:hover .plus,
+  .link:focus-visible .plus {
+    transform: none;
+  }
+}
