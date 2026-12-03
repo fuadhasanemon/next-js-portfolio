@@ -337,8 +337,8 @@ const OrbitPortrait = ({ sides, alt }) => {
               ref={imgRef}
               src={frameSrc(0)}
               alt={alt}
-              width={360}
-              height={450}
+              width={720}
+              height={900}
               draggable={false}
               fetchpriority="high"
               className="pointer-events-none h-full w-full object-cover"
@@ -349,8 +349,8 @@ const OrbitPortrait = ({ sides, alt }) => {
               src={frameSrc(1)}
               alt=""
               aria-hidden="true"
-              width={360}
-              height={450}
+              width={720}
+              height={900}
               draggable={false}
               className="pointer-events-none absolute inset-0 h-full w-full object-cover"
               style={{ opacity: 0 }}
