@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /*
- * A 360° portrait the visitor turns. The source is a 10s camera orbit,
- * exported as 72 stills, one per 5° (public/about/orbit/00-71.webp). Frames
- * were picked by angle, not time, because the turn speed in the clip varies;
- * a short cross-dissolve in the clip is skipped. Between two stills the next
- * one fades in by the fraction of the way there, so turning never steps.
+ * A 360° portrait the visitor turns. The source is a 10s camera orbit
+ * (AI-upscaled to 1080x1920), exported as 120 stills at 800x1000, one per 3°
+ * (public/about/orbit/000-119.webp). Frames were picked by angle, not time,
+ * because the turn speed in the clip varies. Between two stills the next one
+ * fades in by the fraction of the way there, so turning never steps.
  *
  * Nothing moves on its own:
  * - Drag (mouse, pen or touch) turns it; on release it settles on the
@@ -15,9 +15,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Reduced motion: no cursor-following, no easing; steps jump.
  */
 
-const FRAME_COUNT = 72;
+const FRAME_COUNT = 120;
 const STEP = 360 / FRAME_COUNT;
-const frameSrc = (i) => `/about/orbit/${String(i).padStart(2, "0")}.webp`;
+const frameSrc = (i) => `/about/orbit/${String(i).padStart(3, "0")}.webp`;
 
 const DEG_PER_PX = 0.42; // drag sensitivity
 const FOLLOW_MAX = 40; // cursor-follow range, degrees either side of front
@@ -337,8 +337,8 @@ const OrbitPortrait = ({ sides, alt }) => {
               ref={imgRef}
               src={frameSrc(0)}
               alt={alt}
-              width={720}
-              height={900}
+              width={800}
+              height={1000}
               draggable={false}
               fetchpriority="high"
               className="pointer-events-none h-full w-full object-cover"
@@ -349,8 +349,8 @@ const OrbitPortrait = ({ sides, alt }) => {
               src={frameSrc(1)}
               alt=""
               aria-hidden="true"
-              width={720}
-              height={900}
+              width={800}
+              height={1000}
               draggable={false}
               className="pointer-events-none absolute inset-0 h-full w-full object-cover"
               style={{ opacity: 0 }}
