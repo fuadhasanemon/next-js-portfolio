@@ -17,9 +17,10 @@ const Timeline = () => {
       <div ref={revealRef} className="shell pb-28 pt-36 sm:pt-40">
         <SectionHeading
           as="h1"
+          align="left"
           eyebrow="Career"
           title="Timeline"
-          lead="The roles and milestones so far, in order. LinkedIn has the longer version if you want the detail."
+          lead="Every role so far, newest first, and what each one added to my stack. LinkedIn has the longer version if you want the detail."
         />
 
         <div className="mt-20">
